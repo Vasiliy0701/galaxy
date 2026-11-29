@@ -15,27 +15,49 @@ const Home: React.FC = () => {
 
   return (
     <div className="space-y-20 pb-10">
-      {/* Hero Section (Главный экран) */}
-      <section className="text-center py-16 md:py-24">
-        <h1 className="text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight uppercase">
-          GHOOSE LIFE. <br className="md:hidden" />
-          <span className="text-primary-600 block mt-2">CHOOSE GALAXY🌸</span>
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10">
-          Мы превращаем серые стены в искусство. Уличные муралы, граффити и 
-          коммерческий дизайн от команды Galaxy.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link to="/everywhere">
-            <Button size="lg" rightIcon={<ArrowRight className="w-5 h-5" />}>
-              Смотреть наши работы
-            </Button>
-          </Link>
-          <Link to="/articles">
-            <Button variant="outline" size="lg">
-              Читать блог
-            </Button>
-          </Link>
+      {/* Hero Section — Galaxy editorial / digital brutalism */}
+      <section className="galaxy-hero">
+        <div className="galaxy-hero__grid" aria-hidden="true" />
+        <div className="galaxy-hero__orb galaxy-hero__orb--one" aria-hidden="true" />
+        <div className="galaxy-hero__orb galaxy-hero__orb--two" aria-hidden="true" />
+        <div className="galaxy-hero__topline">
+          <span>GALAXY® — CREATIVE STUDIO</span>
+          <span className="galaxy-hero__status"><i /> INDEPENDENT ART &amp; SPACE DESIGN</span>
+        </div>
+
+        <div className="galaxy-hero__content">
+          <div className="galaxy-hero__eyebrow">
+            <span className="galaxy-hero__eyebrow-line" />
+            <span>ИСКУССТВО, КОТОРОЕ МЕНЯЕТ ПРОСТРАНСТВО</span>
+          </div>
+          <h1 className="galaxy-hero__title">
+            CHOOSE
+            <span className="galaxy-hero__title-accent">GALAXY<span className="galaxy-hero__asterisk">✳</span></span>
+          </h1>
+          <div className="galaxy-hero__bottom">
+            <p className="galaxy-hero__description">
+              Мы превращаем серые стены в искусство. Уличные муралы, граффити и
+              коммерческий дизайн от команды Galaxy.
+            </p>
+            <div className="galaxy-hero__actions">
+              <Link to="/everywhere">
+                <Button size="lg" rightIcon={<ArrowRight className="w-5 h-5" />} className="galaxy-button">
+                  Смотреть наши работы
+                </Button>
+              </Link>
+              <Link to="/articles">
+                <Button variant="outline" size="lg" className="galaxy-button galaxy-button--outline">
+                  Читать блог
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="galaxy-hero__footer">
+          <span>CREATIVITY HAS NO LIMITS</span>
+          <span>01 / 04</span>
+          <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
