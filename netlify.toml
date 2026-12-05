@@ -1,11 +1,9 @@
-[[headers]]
-  for = "/"
+[build]
+  command = "npm run build"
+  publish = "dist"
 
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-
-[[headers]]
-  for = "/index.html"
-
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
+# ЭТА ЧАСТЬ ОТВЕЧАЕТ ЗА РАБОТУ REACT ROUTER (SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
