@@ -4,13 +4,19 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 
 const app = express()
-// ИСПРАВЛЕНИЕ: Render выдает свой порт. Без process.env.PORT сервер на Render не запустится.
+// Render выдает свой порт. Без process.env.PORT сервер на Render не запустится.
 const PORT = process.env.PORT || 3001
 
 const JWT_SECRET = 'your-super-secret-jwt-key'
 
 app.use(cors())
 app.use(express.json({ limit: '10mb' }))
+
+// ========== ТЕСТОВЫЙ МАРШРУТ ==========
+// Этот маршрут нужен, чтобы проверить, что сервер вообще отвечает
+app.get('/', (req, res) => {
+  res.send('Galaxy Backend is running successfully!')
+})
 
 // ========== ПОЛЬЗОВАТЕЛИ ==========
 const users = [
@@ -1019,7 +1025,8 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-app.listen(PORT, () => {
+// ИСПРАВЛЕНИЕ: Добавлено '0.0.0.0', чтобы Render мог достучаться до сервера
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`✅ Mock server running on port ${PORT}`)
   console.log(`📚 API: http://localhost:${PORT}/api`)
   console.log('')
