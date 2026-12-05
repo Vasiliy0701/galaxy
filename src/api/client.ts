@@ -52,7 +52,9 @@ apiClient.interceptors.response.use(
           toast.error(data.message || 'Произошла ошибка')
       }
     } else if (error.request) {
-      toast.error('Нет ответа от сервера')
+      // ⚠️ ИСПРАВЛЕНИЕ: Убрали toast.error, чтобы не было спама, пока Render просыпается
+      // toast.error('Нет ответа от сервера');
+      console.warn('Нет ответа от сервера (сервер, возможно, просыпается)');
     }
 
     return Promise.reject(error)
