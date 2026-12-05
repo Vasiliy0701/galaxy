@@ -30,7 +30,9 @@ export const useArticles = () => {
         totalPages: response.totalPages,
       })
     } catch (err: any) {
-      toast.error('Ошибка при загрузке статей')
+      // Отключаем выскакивающую ошибку при загрузке (сервер может просто просыпаться)
+      // toast.error('Ошибка при загрузке статей') 
+      console.error('Ошибка при загрузке статей:', err)
       throw err
     } finally {
       store.setLoading(false)
@@ -45,7 +47,9 @@ export const useArticles = () => {
         const article = await articleApi.getArticleById(id)
         store.setCurrentArticle(article)
       } catch (err: any) {
-        toast.error('Ошибка при загрузке статьи')
+        // Отключаем выскакивающую ошибку
+        // toast.error('Ошибка при загрузке статьи')
+        console.error('Ошибка при загрузке статьи:', err)
         throw err
       } finally {
         store.setLoading(false)
@@ -69,7 +73,7 @@ export const useArticles = () => {
         toast.success('Статья создана успешно!')
         return article
       } catch (err: any) {
-        toast.error('Ошибка при создании статьи')
+        toast.error('Ошибка при создании статьи') // Это лучше оставить
         throw err
       }
     },
@@ -83,7 +87,7 @@ export const useArticles = () => {
         store.likeArticle(id)
         return article
       } catch (err: any) {
-        toast.error('Ошибка при добавлении лайка')
+        toast.error('Ошибка при добавлении лайка') // Это тоже оставляем
         throw err
       }
     },
