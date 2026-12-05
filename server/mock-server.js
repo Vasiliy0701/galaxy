@@ -4,7 +4,8 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 
 const app = express()
-const PORT = 3001
+// ИСПРАВЛЕНИЕ: Render выдает свой порт. Без process.env.PORT сервер на Render не запустится.
+const PORT = process.env.PORT || 3001
 
 const JWT_SECRET = 'your-super-secret-jwt-key'
 
@@ -1019,7 +1020,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`✅ Mock server running on http://localhost:${PORT}`)
+  console.log(`✅ Mock server running on port ${PORT}`)
   console.log(`📚 API: http://localhost:${PORT}/api`)
   console.log('')
   console.log('📋 Доступные endpoints:')
